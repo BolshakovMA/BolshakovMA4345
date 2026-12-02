@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="styleSheet"><string notr="true">
+
+QMainWindow, QWidget#centralwidget {
+    background-color: #0B1220;
+    color: #E5EDF7;
+    font-family: "Segoe UI", Arial;
+    font-size: 13px;
+}
+QWidget {
+    color: #E5EDF7;
+}
+QGroupBox {
+    background-color: #151F32;
+    border: 1px solid #293A55;
+    border-radius: 12px;
+    margin-top: 17px;
+    padding: 14px 12px 12px 12px;
+    font-weight: 600;
+    color: #70C8FF;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 14px;
+    padding: 0 7px;
+    background-color: #0B1220;
+}
+QLabel {
+    background: transparent;
+    color: #D8E3F0;
+}
+QLabel#voltageValue {
+    color: #67D5FF;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 3px 0;
+}
+QLabel#powerStatusLabel {
+    color: #FBBF24;
+    font-size: 15px;
+    font-weight: 700;
+    background-color: #332A16;
+    border: 1px solid #806323;
+    border-radius: 7px;
+    padding: 5px 10px;
+}
+QLabel#minVoltageValue, QLabel#maxVoltageValue {
+    color: #67D5FF;
+    font-weight: 700;
+}
+QPushButton {
+    background-color: #1677D2;
+    color: #FFFFFF;
+    border: 1px solid #278DEB;
+    border-radius: 8px;
+    padding: 9px 16px;
+    min-height: 20px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background-color: #218BEA;
+    border-color: #65B8FF;
+}
+QPushButton:pressed {
+    background-color: #105DA8;
+}
+QPushButton#loadOffButton {
+    background-color: #A93646;
+    border-color: #D14B5D;
+}
+QPushButton#loadOffButton:hover {
+    background-color: #C43D50;
+}
+QPushButton#loadOnButton {
+    background-color: #087F8C;
+    border-color: #16A6B5;
+}
+QPushButton#loadOnButton:hover {
+    background-color: #0A9AAA;
+}
+QComboBox, QSpinBox {
+    background-color: #101B2D;
+    color: #E5EDF7;
+    border: 1px solid #344966;
+    border-radius: 7px;
+    padding: 7px 10px;
+    min-height: 22px;
+}
+QComboBox:hover, QSpinBox:hover {
+    border-color: #3B9FE8;
+}
+QComboBox QAbstractItemView {
+    background-color: #152238;
+    color: #E5EDF7;
+    selection-background-color: #1677D2;
+}
+QPlainTextEdit, QTextEdit {
+    background-color: #0A1424;
+    color: #C8D6E8;
+    border: 1px solid #293A55;
+    border-radius: 8px;
+    padding: 9px;
+    selection-background-color: #1677D2;
+}
+QCheckBox {
+    color: #DCE8F5;
+    spacing: 9px;
+    font-weight: 600;
+}
+QCheckBox::indicator {
+    width: 17px;
+    height: 17px;
+}
+QCheckBox::indicator:unchecked {
+    background: #101B2D;
+    border: 1px solid #59708E;
+    border-radius: 4px;
+}
+QCheckBox::indicator:checked {
+    background: #1687E8;
+    border: 1px solid #55B7FF;
+    border-radius: 4px;
+}
+QStatusBar {
+    background-color: #0A1424;
+    color: #8EA5C0;
+    border-top: 1px solid #293A55;
+}
+
+</string></property><property name="enabled">
+   <bool>true</bool>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Мониторинг электропитания</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <widget class="QGroupBox" name="connectionGroup">
+      <property name="title">
+       <string>Подключение</string>
+      </property>
+      <widget class="QComboBox" name="portComboBox">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>30</y>
+         <width>171</width>
+         <height>40</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="connectButton">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>30</y>
+         <width>160</width>
+         <height>40</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Подключить</string>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>16</width>
+         <height>16</height>
+        </size>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="statusGroup">
+      <property name="title">
+       <string>Состояние</string>
+      </property>
+      <widget class="QLabel" name="powerLabel">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>30</y>
+         <width>121</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Состояние питания:</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="powerStatusLabel">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>60</y>
+         <width>140</width>
+         <height>30</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Отключено</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="voltageGroup">
+      <property name="title">
+       <string>Мониторинг напряжения</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QLabel" name="voltageTitle">
+         <property name="text">
+          <string>Текущее напряжение:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="voltageValue">
+         <property name="font">
+          <font>
+           <pointsize>24</pointsize>
+          </font>
+         </property>
+         <property name="text">
+          <string>220 В</string>
+         </property>
+        <property name="minimumSize"><size><width>150</width><height>48</height></size></property></widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="limitsGroup">
+      <property name="title">
+       <string>Параметры контроля</string>
+      </property>
+      <widget class="QLabel" name="minVoltageLabel">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>30</y>
+         <width>101</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Нижний предел:</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="maxVoltageLabel">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>30</y>
+         <width>101</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Верхний предел:</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="minVoltageValue">
+       <property name="geometry">
+        <rect>
+         <x>120</x>
+         <y>30</y>
+         <width>49</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>198 В</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="maxVoltageValue">
+       <property name="geometry">
+        <rect>
+         <x>320</x>
+         <y>30</y>
+         <width>49</width>
+         <height>16</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>242 В</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="localGroup">
+      <property name="title">
+       <string>Управление нагрузкой</string>
+      </property>
+      <widget class="QPushButton" name="loadOnButton">
+       <property name="geometry">
+        <rect>
+         <x>180</x>
+         <y>50</y>
+         <width>200</width>
+         <height>40</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Подключить нагрузку</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="loadOffButton">
+       <property name="geometry">
+        <rect>
+         <x>400</x>
+         <y>50</y>
+         <width>200</width>
+         <height>40</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Отключить нагрузку</string>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="autoModeCheckBox">
+       <property name="geometry">
+        <rect>
+         <x>300</x>
+         <y>20</y>
+         <width>161</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Автоматический режим</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="logGroup">
+      <property name="title">
+       <string>Журнал событий</string>
+      </property>
+      <widget class="QPlainTextEdit" name="eventLogText">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>30</y>
+         <width>721</width>
+         <height>90</height>
+        </rect>
+       </property>
+       <property name="plainText">
+        <string>Здесь будут отображаться события системы...</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar" />
+  <widget class="QStatusBar" name="statusbar" />
+ </widget>
+ <resources />
+ <connections />
+</ui>
