@@ -1,9 +1,100 @@
 import sys
-from PyQt5 import QtWidgets, uic
+from datetime import datetime
+from PyQt5.QtCore import QTimer
+from PyQt5.QtWidgets import QApplication, QMainWindow, QDialog, QVBoxLayout, QTableWidget, QTableWidgetItem
+from design import Ui_MainWindow
+from database import Database
 
-app = QtWidgets.QApplication(sys.argv)
+app = QApplication(sys.argv)
+window = QMainWindow()
+ui = Ui_MainWindow()
+ui.setupUi(window)
+db = Database()
+db.db.execute("DELETE FROM events"); db.db.commit()
+timer = QTimer()
+connected = False
+voltage = 0
 
-window = uic.loadUi("design.ui")
+def log(message):
+    date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    db.db.execute("INSERT INTO events (description, date_time) VALUES (?, ?)", (message, date))
+    db.db.commit()
+
+def open_events():
+    dialog = QDialog(window)
+    dialog.setWindowTitle("Журнал событий"); dialog.resize(650, 400)
+    layout = QVBoxLayout(dialog)
+    table = QTableWidget()
+    table.setColumnCount(2); table.setHorizontalHeaderLabels(["Событие", "Дата и время"])
+    rows = db.db.execute("SELECT description, date_time FROM events ORDER BY id DESC").fetchall()
+    table.setRowCount(len(rows))
+    for row, data in enumerate(rows):
+        for col, value in enumerate(data):
+            table.setItem(row, col, QTableWidgetItem(str(value)))
+    table.horizontalHeader().setStretchLastSection(True)
+    table.setStyleSheet("QTableWidget{background:#101b35;color:white;gridline-color:#344563} QHeaderView::section{background:#1b2b4b;color:white;padding:6px}")
+    layout.addWidget(table)
+    dialog.exec_()
+def clear_log():
+    db.db.execute("DELETE FROM events")
+    db.db.commit()
+
+def save_limits():
+    low, high = ui.minVoltageInput.value(), ui.maxVoltageInput.value()
+    if low < high:
+        db.save_settings(low, high)
+        log("Пределы напряжения сохранены")
+
+def update_data():
+    global voltage
+    voltage, status = db.add_random_data()
+    ui.voltageValue.setText(str(voltage))
+    ui.powerStatusLabel.setText(status)
+    if status == "Авария":
+        ui.loadOnButton.setEnabled(False)
+        ui.loadOffButton.setEnabled(False)
+    elif ui.autoModeCheckBox.isChecked():
+        ui.loadOnButton.setEnabled(False)
+        ui.loadOffButton.setEnabled(False)
+    ui.statusbar.showMessage("Мониторинг активен")
+
+def connect_device():
+    global connected
+    connected = not connected
+    if connected:
+        timer.start(2000)
+        ui.connectButton.setText("Отключить")
+        log("Подключение установлено")
+    else:
+        timer.stop()
+        ui.connectButton.setText("Подключить")
+        ui.loadOnButton.setEnabled(False)
+        ui.loadOffButton.setEnabled(False)
+        log("Подключение отключено")
+
+def load_on():
+    low, high = db.get_settings()
+    if connected and low <= voltage <= high:
+        log("Нагрузка включена")
+
+def load_off():
+    log("Нагрузка отключена")
+
+def change_mode():
+    automatic = ui.autoModeCheckBox.isChecked()
+    ui.loadOnButton.setEnabled(connected and not automatic)
+    ui.loadOffButton.setEnabled(connected and not automatic)
+    log("Включен автоматический режим" if automatic else "Включен ручной режим")
+
+low, high = db.get_settings()
+ui.minVoltageInput.setValue(low); ui.maxVoltageInput.setValue(high)
+ui.portComboBox.addItems(["COM3", "COM4", "COM5"])
+ui.connectButton.clicked.connect(connect_device)
+ui.saveLimitsButton.clicked.connect(save_limits)
+ui.loadOnButton.clicked.connect(load_on); ui.loadOffButton.clicked.connect(load_off)
+ui.autoModeCheckBox.toggled.connect(change_mode)
+ui.eventLogButton.clicked.connect(open_events)
+ui.clearLogButton.clicked.connect(clear_log)
+timer.timeout.connect(update_data)
 window.show()
-
 sys.exit(app.exec_())

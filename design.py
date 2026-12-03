@@ -188,35 +188,101 @@ class Ui_MainWindow(object):
         self.limitsGroup = QtWidgets.QGroupBox(self.centralwidget)
         self.limitsGroup.setObjectName("limitsGroup")
         self.minVoltageLabel = QtWidgets.QLabel(self.limitsGroup)
-        self.minVoltageLabel.setGeometry(QtCore.QRect(20, 30, 101, 16))
+        self.minVoltageLabel.setGeometry(QtCore.QRect(80, 20, 101, 16))
         self.minVoltageLabel.setObjectName("minVoltageLabel")
         self.maxVoltageLabel = QtWidgets.QLabel(self.limitsGroup)
-        self.maxVoltageLabel.setGeometry(QtCore.QRect(220, 30, 101, 16))
+        self.maxVoltageLabel.setGeometry(QtCore.QRect(490, 20, 101, 16))
         self.maxVoltageLabel.setObjectName("maxVoltageLabel")
-        self.minVoltageValue = QtWidgets.QLabel(self.limitsGroup)
-        self.minVoltageValue.setGeometry(QtCore.QRect(120, 30, 49, 16))
-        self.minVoltageValue.setObjectName("minVoltageValue")
-        self.maxVoltageValue = QtWidgets.QLabel(self.limitsGroup)
-        self.maxVoltageValue.setGeometry(QtCore.QRect(320, 30, 49, 16))
-        self.maxVoltageValue.setObjectName("maxVoltageValue")
+        self.minVoltageInput = QtWidgets.QDoubleSpinBox(self.limitsGroup)
+        self.minVoltageInput.setGeometry(QtCore.QRect(200, 20, 71, 50))
+        self.minVoltageInput.setMinimumSize(QtCore.QSize(0, 50))
+        font = QtGui.QFont()
+        font.setPointSize(10)
+        font.setBold(True)
+        self.minVoltageInput.setFont(font)
+        self.minVoltageInput.setStyleSheet("QDoubleSpinBox {\n"
+"    background-color: #ffffff;\n"
+"    color: #1e293b;\n"
+"    border: 2px solid #dbeafe;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px;\n"
+"    font-size: 10pt;\n"
+"    font-weight: bold;\n"
+"    min-height: 30px;\n"
+"}\n"
+"\n"
+"QDoubleSpinBox:hover {\n"
+"    border: 2px solid #93c5fd;\n"
+"}\n"
+"\n"
+"QDoubleSpinBox:focus {\n"
+"    border: 2px solid #2563eb;\n"
+"}\n"
+"QDoubleSpinBox::up-button,\n"
+"QDoubleSpinBox::down-button {\n"
+"    width: 0px;\n"
+"    border: none;\n"
+"}")
+        self.minVoltageInput.setDecimals(0)
+        self.minVoltageInput.setMaximum(300.0)
+        self.minVoltageInput.setProperty("value", 198.0)
+        self.minVoltageInput.setObjectName("minVoltageInput")
+        self.maxVoltageInput = QtWidgets.QDoubleSpinBox(self.limitsGroup)
+        self.maxVoltageInput.setGeometry(QtCore.QRect(610, 20, 71, 50))
+        self.maxVoltageInput.setMinimumSize(QtCore.QSize(0, 50))
+        self.maxVoltageInput.setStyleSheet("QDoubleSpinBox {\n"
+"    background-color: #ffffff;\n"
+"    color: #1e293b;\n"
+"    border: 2px solid #dbeafe;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px;\n"
+"    font-size: 10pt;\n"
+"    font-weight: bold;\n"
+"    min-height: 30px;\n"
+"}\n"
+"\n"
+"QDoubleSpinBox:hover {\n"
+"    border: 2px solid #93c5fd;\n"
+"}\n"
+"\n"
+"QDoubleSpinBox:focus {\n"
+"    border: 2px solid #2563eb;\n"
+"}\n"
+"QDoubleSpinBox::up-button,\n"
+"QDoubleSpinBox::down-button {\n"
+"    width: 0px;\n"
+"    border: none;\n"
+"}")
+        self.maxVoltageInput.setDecimals(1)
+        self.maxVoltageInput.setMaximum(400.0)
+        self.maxVoltageInput.setProperty("value", 242.0)
+        self.maxVoltageInput.setObjectName("maxVoltageInput")
+        self.saveLimitsButton = QtWidgets.QPushButton(self.limitsGroup)
+        self.saveLimitsButton.setGeometry(QtCore.QRect(300, 20, 151, 40))
+        self.saveLimitsButton.setObjectName("saveLimitsButton")
         self.verticalLayout_2.addWidget(self.limitsGroup)
         self.localGroup = QtWidgets.QGroupBox(self.centralwidget)
         self.localGroup.setObjectName("localGroup")
         self.loadOnButton = QtWidgets.QPushButton(self.localGroup)
-        self.loadOnButton.setGeometry(QtCore.QRect(60, 20, 201, 40))
+        self.loadOnButton.setGeometry(QtCore.QRect(90, 19, 181, 51))
+        self.loadOnButton.setMinimumSize(QtCore.QSize(0, 0))
         self.loadOnButton.setObjectName("loadOnButton")
         self.loadOffButton = QtWidgets.QPushButton(self.localGroup)
-        self.loadOffButton.setGeometry(QtCore.QRect(480, 20, 201, 40))
+        self.loadOffButton.setGeometry(QtCore.QRect(480, 20, 201, 51))
+        self.loadOffButton.setMinimumSize(QtCore.QSize(0, 0))
         self.loadOffButton.setObjectName("loadOffButton")
         self.autoModeCheckBox = QtWidgets.QCheckBox(self.localGroup)
-        self.autoModeCheckBox.setGeometry(QtCore.QRect(280, 30, 171, 20))
+        self.autoModeCheckBox.setGeometry(QtCore.QRect(290, 30, 181, 31))
         self.autoModeCheckBox.setObjectName("autoModeCheckBox")
         self.verticalLayout_2.addWidget(self.localGroup)
         self.logGroup = QtWidgets.QGroupBox(self.centralwidget)
         self.logGroup.setObjectName("logGroup")
-        self.eventLogText = QtWidgets.QPlainTextEdit(self.logGroup)
-        self.eventLogText.setGeometry(QtCore.QRect(10, 20, 521, 41))
-        self.eventLogText.setObjectName("eventLogText")
+        self.eventLogButton = QtWidgets.QPushButton(self.logGroup)
+        self.eventLogButton.setGeometry(QtCore.QRect(130, 30, 241, 40))
+        self.eventLogButton.setObjectName("eventLogButton")
+        self.clearLogButton = QtWidgets.QPushButton(self.logGroup)
+        self.clearLogButton.setGeometry(QtCore.QRect(410, 30, 241, 40))
+        self.clearLogButton.setObjectName("clearLogButton")
         self.verticalLayout_2.addWidget(self.logGroup)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(MainWindow)
@@ -243,11 +309,11 @@ class Ui_MainWindow(object):
         self.limitsGroup.setTitle(_translate("MainWindow", "Параметры контроля"))
         self.minVoltageLabel.setText(_translate("MainWindow", "Нижний предел:"))
         self.maxVoltageLabel.setText(_translate("MainWindow", "Верхний предел:"))
-        self.minVoltageValue.setText(_translate("MainWindow", "198 В"))
-        self.maxVoltageValue.setText(_translate("MainWindow", "242 В"))
+        self.saveLimitsButton.setText(_translate("MainWindow", "Соханить пределы"))
         self.localGroup.setTitle(_translate("MainWindow", "Управление нагрузкой"))
         self.loadOnButton.setText(_translate("MainWindow", "Подключить нагрузку"))
         self.loadOffButton.setText(_translate("MainWindow", "Отключить нагрузку"))
         self.autoModeCheckBox.setText(_translate("MainWindow", "Автоматический режим"))
         self.logGroup.setTitle(_translate("MainWindow", "Журнал событий"))
-        self.eventLogText.setPlainText(_translate("MainWindow", "Здесь будут отображаться события системы..."))
+        self.eventLogButton.setText(_translate("MainWindow", "Журнал событий"))
+        self.clearLogButton.setText(_translate("MainWindow", "Очистить журнал"))
