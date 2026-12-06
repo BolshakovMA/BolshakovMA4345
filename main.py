@@ -1,7 +1,7 @@
 import sys
 from datetime import datetime
-from PyQt5.QtCore import QTimer
-from PyQt5.QtWidgets import QApplication, QMainWindow, QDialog, QVBoxLayout, QTableWidget, QTableWidgetItem
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QMainWindow, QDialog, QVBoxLayout, QTableWidget, QTableWidgetItem
 from design import Ui_MainWindow
 from database import Database
 
@@ -10,7 +10,6 @@ window = QMainWindow()
 ui = Ui_MainWindow()
 ui.setupUi(window)
 db = Database()
-db.db.execute("DELETE FROM events"); db.db.commit()
 timer = QTimer()
 connected = False
 voltage = 0
@@ -22,19 +21,19 @@ def log(message):
 
 def open_events():
     dialog = QDialog(window)
-    dialog.setWindowTitle("Журнал событий"); dialog.resize(650, 400)
+    dialog.setWindowTitle("Журнал событий"); dialog.resize(650, 400); dialog.setStyleSheet("background:#101b35")
     layout = QVBoxLayout(dialog)
     table = QTableWidget()
-    table.setColumnCount(2); table.setHorizontalHeaderLabels(["Событие", "Дата и время"])
+    table.setColumnCount(2); table.setHorizontalHeaderLabels(["Событие", "Дата и время"]); table.setColumnWidth(0, 260)
     rows = db.db.execute("SELECT description, date_time FROM events ORDER BY id DESC").fetchall()
     table.setRowCount(len(rows))
     for row, data in enumerate(rows):
         for col, value in enumerate(data):
             table.setItem(row, col, QTableWidgetItem(str(value)))
     table.horizontalHeader().setStretchLastSection(True)
-    table.setStyleSheet("QTableWidget{background:#101b35;color:white;gridline-color:#344563} QHeaderView::section{background:#1b2b4b;color:white;padding:6px}")
+    table.setStyleSheet("QTableWidget{background:#101b35;color:white;gridline-color:#344563} QHeaderView{background:#101b35} QHeaderView::section{background:#1b2b4b;color:white;padding:6px} QTableCornerButton::section{background:#1b2b4b}")
     layout.addWidget(table)
-    dialog.exec_()
+    dialog.exec()
 def clear_log():
     db.db.execute("DELETE FROM events")
     db.db.commit()
@@ -50,12 +49,9 @@ def update_data():
     voltage, status = db.add_random_data()
     ui.voltageValue.setText(str(voltage))
     ui.powerStatusLabel.setText(status)
-    if status == "Авария":
-        ui.loadOnButton.setEnabled(False)
-        ui.loadOffButton.setEnabled(False)
-    elif ui.autoModeCheckBox.isChecked():
-        ui.loadOnButton.setEnabled(False)
-        ui.loadOffButton.setEnabled(False)
+    manual = not ui.autoModeCheckBox.isChecked()
+    ui.loadOnButton.setEnabled(manual and status == "Норма")
+    ui.loadOffButton.setEnabled(manual)
     ui.statusbar.showMessage("Мониторинг активен")
 
 def connect_device():
@@ -97,4 +93,4 @@ ui.eventLogButton.clicked.connect(open_events)
 ui.clearLogButton.clicked.connect(clear_log)
 timer.timeout.connect(update_data)
 window.show()
-sys.exit(app.exec_())
+sys.exit(app.exec())
