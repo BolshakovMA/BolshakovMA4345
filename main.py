@@ -11,13 +11,13 @@ ui = Ui_MainWindow()
 ui.setupUi(window)
 db = Database()
 timer = QTimer()
-connected = False
-voltage = 0
+connected, voltage, state = False, 0, {"load": False}
 
 def log(message):
     date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     db.db.execute("INSERT INTO events (description, date_time) VALUES (?, ?)", (message, date))
     db.db.commit()
+    ui.statusbar.showMessage(message)
 
 def open_events():
     dialog = QDialog(window)
@@ -52,7 +52,10 @@ def update_data():
     manual = not ui.autoModeCheckBox.isChecked()
     ui.loadOnButton.setEnabled(manual and status == "Норма")
     ui.loadOffButton.setEnabled(manual)
-    ui.statusbar.showMessage("Мониторинг активен")
+    if not manual:
+        state["load"], old = status == "Норма", state["load"]
+        if old != state["load"]: log("Нагрузка подключена автоматически" if state["load"] else "Нагрузка отключена автоматически")
+        ui.statusbar.showMessage("Автоматический режим: нагрузка " + ("подключена" if state["load"] else "отключена"))
 
 def connect_device():
     global connected
@@ -71,10 +74,10 @@ def connect_device():
 def load_on():
     low, high = db.get_settings()
     if connected and low <= voltage <= high:
-        log("Нагрузка включена")
+        state["load"] = True; log("Нагрузка включена")
 
 def load_off():
-    log("Нагрузка отключена")
+    state["load"] = False; log("Нагрузка отключена")
 
 def change_mode():
     automatic = ui.autoModeCheckBox.isChecked()
