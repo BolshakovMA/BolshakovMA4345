@@ -24,7 +24,9 @@ class Database:
         self.db.commit()
 
     def add_random_data(self):
-        voltage = round(random.uniform(180, 260), 1)
+        return self.add_measurement(round(random.uniform(180, 260), 1))
+
+    def add_measurement(self, voltage):
         minimum, maximum = self.get_settings()
         status = "Норма" if minimum <= voltage <= maximum else "Авария"
         date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
